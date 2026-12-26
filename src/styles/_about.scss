@@ -5,6 +5,8 @@
 }
 
 .about__description {
+  max-width: 56rem;
+  margin-inline: auto;
   font-size: clamp(1.0625rem, 1.8vw, 1.5rem);
 
   @media (max-width: $xs-max) {

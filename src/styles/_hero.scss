@@ -3,32 +3,26 @@
 // Header and hero together fill the screen exactly on load. svh is the height with
 // the mobile browser bars visible, so nothing is cut off there.
 .c-hero {
-  --hero-bottom: min(#{$section-space}, 14svh);
+  // Same space above and below, so text and image sit in the true centre
+  --hero-space: min(#{$section-space}, 11svh);
 
   position: relative;
   display: flex;
   flex-direction: column;
   min-height: calc(100svh - #{$header-height});
-  padding-top: 0;
-  padding-bottom: var(--hero-bottom);
+  padding-block: var(--hero-space);
 
   > .row {
     flex: 1;
   }
 
-  @media (min-width: $sm-start) {
-    .hero__content {
-      padding-block: $stack-space;
-    }
-  }
-
   @media (max-width: $xs-max) {
     min-height: calc(100svh - #{$header-height-mobile});
-    padding-block: 32px;
+    padding-block: clamp(16px, 4svh, 32px);
 
     > .row {
       flex-flow: column nowrap;
-      gap: 32px;
+      gap: clamp(16px, 4svh, 32px);
     }
 
     .hero__content {
@@ -37,19 +31,12 @@
   }
 }
 
-// Starts right below the header and shrinks along with the screen height.
+// Vertically centred next to the text by the row; shrinks along with the screen height.
 .hero__visual {
-  align-self: flex-start;
-
-  // Upright tablets have height to spare: keep image and text side by side.
-  @media (min-width: $sm-start) and (max-aspect-ratio: 1 / 1) {
-    align-self: center;
-  }
-
   // Phones: takes whatever height the text leaves over.
   @media (max-width: $xs-max) {
     position: relative;
-    flex: 1 0 160px;
+    flex: 1 0 140px;
     align-self: stretch;
   }
 }
@@ -59,7 +46,7 @@
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: calc(100svh - #{$header-height} - var(--hero-bottom));
+  max-height: calc(100svh - #{$header-height} - 2 * var(--hero-space));
   margin-left: auto;
 
   @media (max-width: $xs-max) {
@@ -90,7 +77,7 @@
 // Centred in the space below the hero
 .hero__scroll {
   position: absolute;
-  bottom: calc((var(--hero-bottom) - 45px) / 2);
+  bottom: calc((var(--hero-space) - 45px) / 2);
   left: 50%;
   height: 45px;
   transform: translateX(-50%);

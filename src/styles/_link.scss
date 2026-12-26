@@ -29,7 +29,7 @@
 
 .c-button {
   display: inline-block;
-  padding: 14px 30px;
+  padding: 14px clamp(20px, 6vw, 30px);
   border-radius: 999px;
   background-color: $secondary-color;
   color: $primary-color;
@@ -37,6 +37,7 @@
   font-size: 17px;
   line-height: 1.5;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: background-color 0.4s $ease, color 0.4s $ease;
 
   &:hover {

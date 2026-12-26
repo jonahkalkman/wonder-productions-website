@@ -17,6 +17,13 @@
     color: $primary-color;
     text-align: center;
 
+    // Leaves room for the sparkle inside the frame on small phones
+    @media (max-width: $xs-max) {
+      h2 {
+        font-size: min(7vw, 1.9rem);
+      }
+    }
+
     p {
       color: $primary-color;
     }

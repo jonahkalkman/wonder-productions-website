@@ -61,11 +61,11 @@ li {
 }
 
 h1 {
-  font-size: clamp(2.1rem, 5vw, 4rem);
+  font-size: max(min(9vw, 2.1rem), min(5vw, 4rem)); // the 9vw keeps long words on small phones
 }
 
 h2 {
-  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-size: max(min(8vw, 1.9rem), min(3.6vw, 3rem));
 }
 
 h3 {

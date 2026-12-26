@@ -24,15 +24,17 @@
     grid-column: 1 / -1;
   }
 
-  // Small screens: brand on its own row, four columns below.
-  @media (min-width: $sm-start) {
-    grid-template-columns: 1fr 1fr 1.6fr 1.6fr;
-    padding-inline: $gutter;
-
+  @media (min-width: 37.5rem) {
     > :nth-child(4),
     > :last-child {
       grid-column: auto;
     }
+  }
+
+  // Small screens: brand on its own row, four columns below.
+  @media (min-width: $sm-start) {
+    grid-template-columns: 1fr 1fr 1.6fr 1.6fr;
+    padding-inline: $gutter;
   }
 
   @media (min-width: 75.0625rem) {

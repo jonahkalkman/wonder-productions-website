@@ -7,6 +7,12 @@
 
 .page__title {
   margin-bottom: 1rem;
+  overflow-wrap: break-word;
+
+  // Fits the longest single-word project title on small phones
+  @media (max-width: $xs-max) {
+    font-size: min(6.6vw, 2.6rem);
+  }
 }
 
 .page__image {
@@ -46,6 +52,8 @@
     margin: 0 0 16px;
     font-family: $secondary-font;
     font-size: 20px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
 
     &:last-child {
       margin-bottom: 0;

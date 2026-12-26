@@ -1,24 +1,17 @@
 @use "sass:math";
 @use "variables" as *;
 
+// Content sits $page-margin from the screen edge, up to $content-max-width wide.
+// Columns bring their own $gutter, so the container only adds the difference.
 .container {
   box-sizing: border-box;
-  max-width: 100%;
+  width: 100%;
+  max-width: calc(#{$content-max-width} + 2 * #{$page-margin});
   margin-inline: auto;
-  padding-inline: 24px;
+  padding-inline: $page-margin;
 
   @media (min-width: $sm-start) {
-    padding-inline: 15px;
-  }
-
-  @media (min-width: 768px) {
-    width: 750px;
-  }
-  @media (min-width: 992px) {
-    width: 970px;
-  }
-  @media (min-width: 1200px) {
-    width: 1366px;
+    padding-inline: calc(#{$page-margin} - #{$gutter});
   }
 }
 
@@ -26,7 +19,6 @@
   display: flex;
   flex-flow: row wrap;
   width: 100%;
-  max-width: $content-well-max-width;
   margin: 0 auto;
   row-gap: $stack-space;
 }

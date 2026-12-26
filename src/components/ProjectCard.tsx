@@ -27,7 +27,7 @@ export function ProjectCard({ slug, title, summary, image, imageAlt }: Props) {
         alt={imageAlt}
         width={1200}
         height={900}
-        sizes="(max-width: 800px) 100vw, 33vw"
+        sizes="(max-width: 600px) 100vw, (max-width: 800px) 50vw, 33vw"
       />
       <button
         ref={openButton}

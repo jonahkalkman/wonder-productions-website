@@ -1,6 +1,25 @@
 @use "variables" as *;
 
+.projects__grid {
+  display: grid;
+  gap: 24px;
+
+  @media (min-width: 37.5rem) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (min-width: $sm-start) {
+    grid-template-columns: repeat(3, 1fr);
+    padding-inline: $gutter;
+  }
+
+  @media (min-width: 75.0625rem) {
+    gap: $stack-space;
+  }
+}
+
 .projects__item {
+  container-type: inline-size;
   position: relative;
   overflow: hidden;
   border-radius: $radius;
@@ -23,7 +42,9 @@
 .projects__image {
   display: block;
   width: 100%;
-  height: 320px;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  min-height: 300px;
   object-fit: cover;
   transition: transform 1.2s $ease;
 }
@@ -62,6 +83,11 @@
     transition: opacity 0.5s $ease, visibility 0s;
   }
 
+  // Sized to the card, so long titles fit at every width
+  h3 {
+    font-size: clamp(1rem, 6.4cqi, 1.75rem);
+  }
+
   p {
     margin-top: 8px;
     font-size: 18px;
@@ -75,11 +101,6 @@
   // Three narrow columns on small tablets
   @media (min-width: $sm-start) and (max-width: 75rem) {
     padding: 20px 16px;
-
-    h3 {
-      font-size: 20px;
-      overflow-wrap: anywhere;
-    }
 
     p {
       font-size: 17px;

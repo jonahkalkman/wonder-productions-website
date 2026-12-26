@@ -10,7 +10,8 @@ $secondary-font: var(--font-fira), sans-serif;
 // Grid
 $grid-columns: 12;
 $gutter: 1.5rem;
-$content-well-max-width: 100rem;
+$content-max-width: 97.5rem;
+$page-margin: clamp(1.5rem, 4.5vw, 5rem);
 $xs-max: 50rem;
 $sm-start: 50.0625rem; // 1px past $xs-max, so exactly one of the two always applies
 
