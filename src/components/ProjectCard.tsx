@@ -6,9 +6,9 @@ import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Project } from "@/content/projects";
 
-type Props = Pick<Project, "slug" | "title" | "summary" | "image" | "imageAlt">;
+type Props = Pick<Project, "slug" | "title" | "displayTitle" | "summary" | "image" | "imageAlt">;
 
-export function ProjectCard({ slug, title, summary, image, imageAlt }: Props) {
+export function ProjectCard({ slug, title, displayTitle, summary, image, imageAlt }: Props) {
   const [open, setOpen] = useState(false);
   const readMore = useRef<HTMLAnchorElement>(null);
   const openButton = useRef<HTMLButtonElement>(null);
@@ -40,7 +40,7 @@ export function ProjectCard({ slug, title, summary, image, imageAlt }: Props) {
       </button>
       <div className={`projects__overlay ${open ? "projects__overlay--active" : ""}`} inert={!open}>
         <div>
-          <h3>{title}</h3>
+          <h3>{displayTitle ?? title}</h3>
           <p>{summary}</p>
         </div>
         <div className="projects__actions">

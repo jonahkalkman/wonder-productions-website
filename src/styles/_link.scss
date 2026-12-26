@@ -4,7 +4,7 @@
   position: relative;
   display: inline-block;
   font-family: $primary-font;
-  font-size: 18px;
+  font-size: $text-small;
   text-transform: uppercase;
   color: $secondary-color;
 
@@ -34,7 +34,7 @@
   background-color: $secondary-color;
   color: $primary-color;
   font-family: $primary-font;
-  font-size: 17px;
+  font-size: $text-small;
   line-height: 1.5;
   text-transform: uppercase;
   white-space: nowrap;

@@ -7,6 +7,15 @@ $active-color: #eb9b64;
 $primary-font: var(--font-croissant), serif;
 $secondary-font: var(--font-fira), sans-serif;
 
+// Type scale: every font size on the site is one of these six.
+// The vw caps keep the longest words on one line on small phones.
+$text-h1: max(min(9vw, 2.1rem), min(1rem + 3vw, 3.75rem)); // page titles, 29 to 60px
+$text-h2: max(min(7vw, 1.75rem), min(0.9rem + 2vw, 2.75rem)); // section headings, 22 to 44px
+$text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem); // cards and steps, 20 to 28px
+$text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); // introductions, 18 to 22px
+$text-body: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem); // running text and form fields, 17 to 18px
+$text-small: 1rem; // navigation, buttons, footer and captions
+
 // Grid
 $grid-columns: 12;
 $gutter: 1.5rem;

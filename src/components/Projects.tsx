@@ -12,9 +12,9 @@ export function Projects() {
     <section id="projects" className="section section--follow container">
       <Title className="section__title">{projectsSection.title}</Title>
       <div className="projects__grid">
-        {projects.map(({ slug, title, summary, image, imageAlt }, index) => (
+        {projects.map(({ slug, title, displayTitle, summary, image, imageAlt }, index) => (
           <FadeIn key={slug} delay={(index % 3) * 120}>
-            <ProjectCard slug={slug} title={title} summary={summary} image={image} imageAlt={imageAlt} />
+            <ProjectCard slug={slug} title={title} displayTitle={displayTitle} summary={summary} image={image} imageAlt={imageAlt} />
           </FadeIn>
         ))}
       </div>

@@ -17,6 +17,8 @@ body {
   background-color: $primary-color;
   color: $secondary-color;
   font-family: $primary-font;
+  font-size: $text-body;
+  line-height: 1.6;
   margin: 0;
   padding-top: $header-height; // room for the fixed header
   -webkit-font-smoothing: antialiased;
@@ -33,15 +35,9 @@ body {
 }
 
 p, a {
-  font-size: 20px;
-  line-height: 1.6;
   color: $secondary-color;
   font-family: $secondary-font;
   margin: 0;
-
-  @media (max-width: 50rem) {
-    font-size: 17px;
-  }
 }
 
 a {
@@ -55,21 +51,19 @@ ul, ol {
 }
 
 li {
-  font-size: 16px;
-  line-height: 150%;
   color: $secondary-color;
 }
 
 h1 {
-  font-size: max(min(9vw, 2.1rem), min(5vw, 4rem)); // the 9vw keeps long words on small phones
+  font-size: $text-h1;
 }
 
 h2 {
-  font-size: max(min(8vw, 1.9rem), min(3.6vw, 3rem));
+  font-size: $text-h2;
 }
 
 h3 {
-  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-size: $text-h3;
 }
 
 h1, h2, h3, h4 {

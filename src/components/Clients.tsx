@@ -41,7 +41,7 @@ export function Clients() {
 
   return (
     <section id="clients" className="section container" aria-label="Opdrachtgevers">
-      <div className="row center-xs">
+      <div className="clients__grid">
         {clients.map(({ name, kind, mark, url }, index) => {
           const logo = (
             <>
@@ -53,7 +53,7 @@ export function Clients() {
             </>
           );
           return (
-            <FadeIn key={name} className="col-xs-4" delay={(index % 3) * 120}>
+            <FadeIn key={name} delay={(index % 3) * 120}>
               {url ? (
                 <a className="clients__logo" href={url} target="_blank" rel="noopener">
                   {logo}

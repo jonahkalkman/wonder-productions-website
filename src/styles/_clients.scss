@@ -1,5 +1,19 @@
 @use "variables" as *;
 
+.clients__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $stack-space 16px;
+
+  @media (min-width: 37.5rem) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (min-width: $sm-start) {
+    padding-inline: $gutter;
+  }
+}
+
 .clients__logo {
   display: flex;
   flex-direction: column;
@@ -22,20 +36,11 @@
 
 .clients__name {
   font-family: $primary-font;
-  font-size: 22px;
+  font-size: $text-lead;
   line-height: 1.2;
-
-  @media (max-width: 50rem) {
-    font-size: 14px;
-  }
 }
 
 .clients__kind {
-  font-size: 14px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-
-  @media (max-width: 50rem) {
-    display: none;
-  }
+  font-size: $text-small;
+  line-height: 1.2;
 }

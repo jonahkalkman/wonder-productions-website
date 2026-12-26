@@ -2,7 +2,7 @@
 
 .c-breadcrumbs {
   margin-bottom: 20px;
-  font-size: 16px;
+  font-size: $text-small;
 
   ol {
     display: flex;
@@ -16,6 +16,12 @@
     }
   }
 
+  a {
+    color: $secondary-color;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
   li + li::before {
     content: '/';
     margin-inline: 10px;
@@ -24,9 +30,12 @@
 }
 
 .c-teasers {
-  margin-block: 0;
-  padding-left: 0;
+  margin: 0;
   list-style: none;
+
+  @media (max-width: $xs-max) {
+    padding: 0;
+  }
 }
 
 .teaser {
@@ -49,10 +58,12 @@
 
 .teaser__title {
   margin: 20px 0 6px;
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  color: $secondary-color;
+  font-family: $primary-font;
+  font-size: $text-h3;
 }
 
 .teaser__meta {
   margin-top: 6px;
-  font-size: 16px;
+  font-size: $text-small;
 }

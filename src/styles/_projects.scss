@@ -24,7 +24,6 @@
 }
 
 .projects__item {
-  container-type: inline-size;
   position: relative;
   overflow: hidden;
   border-radius: $radius;
@@ -88,14 +87,8 @@
     transition: opacity 0.5s $ease, visibility 0s;
   }
 
-  // Sized to the card, so long titles fit at every width
-  h3 {
-    font-size: clamp(1rem, 6.4cqi, 1.75rem);
-  }
-
   p {
     margin-top: 8px;
-    font-size: 18px;
     line-height: 1.45;
   }
 
@@ -106,10 +99,6 @@
   // Three narrow columns on small tablets
   @media (min-width: $sm-start) and (max-width: 75rem) {
     padding: 20px 16px;
-
-    p {
-      font-size: 17px;
-    }
   }
 }
 

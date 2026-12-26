@@ -8,11 +8,6 @@
 .page__title {
   margin-bottom: 1rem;
   overflow-wrap: break-word;
-
-  // Fits the longest single-word project title on small phones
-  @media (max-width: $xs-max) {
-    font-size: min(6.6vw, 2.6rem);
-  }
 }
 
 .page__image {
@@ -33,11 +28,12 @@
 
   h2 {
     margin-bottom: 8px;
-    font-size: 26px;
+    font-size: $text-h3;
   }
 }
 
 .page__intro {
+  font-size: $text-lead;
   max-width: 44rem;
 
   @media (max-width: $xs-max) {
@@ -69,13 +65,14 @@
   color: $primary-color;
 
   dt {
+    font-size: $text-small;
     text-transform: uppercase;
   }
 
   dd {
     margin: 0 0 16px;
     font-family: $secondary-font;
-    font-size: 20px;
+    font-size: $text-body;
     overflow-wrap: anywhere;
     hyphens: auto;
 

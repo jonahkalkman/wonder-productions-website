@@ -2,6 +2,8 @@
 export type Project = {
   slug: string;
   title: string;
+  /** The same title with a soft hyphen (\u00AD) where a long word may break on phones. */
+  displayTitle?: string;
   summary: string;
   image: string;
   imageAlt: string;
@@ -21,6 +23,7 @@ export const projects: Project[] = [
   {
     slug: "winterwonderwoud",
     title: "Winterwonderwoud",
+    displayTitle: "Winter\u00ADwonderwoud",
     summary: "Een lichtroute van twee kilometer door een slapend bos.",
     image: "/images/scenes/project-winterwoud.svg",
     imageAlt: "Illustratie van een besneeuwd pad met lantaarns door een donker dennenbos",
@@ -101,6 +104,7 @@ export const projects: Project[] = [
   {
     slug: "het-middernachtbal",
     title: "Het middernachtbal",
+    displayTitle: "Het middernacht\u00ADbal",
     summary: "Een gala waar elke gast een rol speelt en de klok het verhaal vertelt.",
     image: "/images/scenes/project-middernachtbal.svg",
     imageAlt: "Illustratie van dansende paren onder kroonluchters in een balzaal",

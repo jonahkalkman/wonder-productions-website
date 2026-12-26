@@ -52,8 +52,8 @@ export default async function ProjectPage({ params }: Props) {
               { title: project.title, href: `/projecten/${project.slug}` },
             ]}
           />
-          <h1 className="page__title">{project.title}</h1>
-          <p>{project.summary}</p>
+          <h1 className="page__title">{project.displayTitle ?? project.title}</h1>
+          <p className="page__intro">{project.summary}</p>
         </FadeIn>
         <FadeIn className="col-xs-12" delay={120} immediate>
           <Image
