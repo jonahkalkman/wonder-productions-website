@@ -2,6 +2,13 @@
 
 .about__title {
   margin-bottom: 1rem;
+
+  // Always two lines on phones: on one line the sparkle can cross the border
+  @media (max-width: $xs-max) {
+    .title__end {
+      display: block;
+    }
+  }
 }
 
 .about__description {
