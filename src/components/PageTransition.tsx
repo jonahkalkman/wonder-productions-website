@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import { WIPE_WAIT } from "@/lib/revealQueue";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 /** Milliseconds for the panel to cover the page, and again to reveal the next one. */
@@ -34,6 +35,9 @@ export function PageTransition() {
       event.preventDefault(); // next/link leaves prevented clicks alone
       if (busy.current) return;
       busy.current = true;
+      // The next page waits with its animations until the panel is out of the way
+      document.documentElement.dataset.wipe = "";
+      document.documentElement.style.setProperty("--enter-delay", `${WIPE_WAIT}ms`);
       setPhase("cover");
       timer.current = window.setTimeout(() => {
         router.push(href);
@@ -41,8 +45,14 @@ export function PageTransition() {
       }, DURATION);
     };
     // On window and capturing, to run before the link's own handler
+    // Back and forward have no panel to wait for
+    const onPopState = () => document.documentElement.style.removeProperty("--enter-delay");
     window.addEventListener("click", onClick, true);
-    return () => window.removeEventListener("click", onClick, true);
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      window.removeEventListener("click", onClick, true);
+      window.removeEventListener("popstate", onPopState);
+    };
   }, [router]);
 
   // The new page is in place
@@ -56,6 +66,7 @@ export function PageTransition() {
     if (phase !== "reveal") return;
     const done = window.setTimeout(() => {
       busy.current = false;
+      delete document.documentElement.dataset.wipe;
       setPhase("idle");
     }, DURATION);
     return () => window.clearTimeout(done);

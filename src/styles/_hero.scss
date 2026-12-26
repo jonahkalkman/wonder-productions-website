@@ -36,7 +36,7 @@
   // Phones: above the text, taking whatever height the text leaves over.
   @media (max-width: $xs-max) {
     order: -1;
-    animation-delay: 0ms !important; // on top here, so it fades in first
+    --reveal-delay: 0ms !important; // on top here, so it fades in first
     position: relative;
     flex: 1 0 100px;
     align-self: stretch;
@@ -96,6 +96,10 @@
 
   @media (max-width: $xs-max) {
     display: none;
+  }
+
+  .scroll__icon {
+    display: block;
   }
 
   .scroll__mouse {

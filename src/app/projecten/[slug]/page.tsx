@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FadeIn } from "@/components/FadeIn";
 import { JsonLd } from "@/components/JsonLd";
+import { RevealHeading } from "@/components/RevealHeading";
 import { ProjectTeasers } from "@/components/ProjectTeasers";
 import { getMoreProjects, getProject, projects } from "@/content/projects";
 import { pageMetadata, projectSchema } from "@/lib/seo";
@@ -45,17 +46,23 @@ export default async function ProjectPage({ params }: Props) {
     <article className="c-page section container">
       <JsonLd data={projectSchema(project)} />
       <div className="row">
-        <FadeIn className="col-xs-12" immediate>
-          <Breadcrumbs
-            crumbs={[
-              { title: "Projecten", href: "/projecten" },
-              { title: project.title, href: `/projecten/${project.slug}` },
-            ]}
-          />
-          <h1 className="page__title">{project.displayTitle ?? project.title}</h1>
-          <p className="page__intro">{project.summary}</p>
-        </FadeIn>
-        <FadeIn className="col-xs-12" delay={120} immediate>
+        <div className="col-xs-12">
+          <FadeIn immediate>
+            <Breadcrumbs
+              crumbs={[
+                { title: "Projecten", href: "/projecten" },
+                { title: project.title, href: `/projecten/${project.slug}` },
+              ]}
+            />
+          </FadeIn>
+          <RevealHeading as="h1" className="page__title" delay={90} immediate>
+            {project.displayTitle ?? project.title}
+          </RevealHeading>
+          <FadeIn as="p" className="page__intro" delay={300} immediate>
+            {project.summary}
+          </FadeIn>
+        </div>
+        <FadeIn className="col-xs-12" delay={400} immediate>
           <Image
             className="page__image"
             src={project.image}
@@ -66,31 +73,35 @@ export default async function ProjectPage({ params }: Props) {
             preload
           />
         </FadeIn>
-        <FadeIn className="col-xs-12 col-sm-8">
+        <div className="col-xs-12 col-sm-8">
           <div className="page__body">
             {project.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <FadeIn as="p" key={paragraph}>
+                {paragraph}
+              </FadeIn>
             ))}
           </div>
-          <p className="page__back">
+          <FadeIn as="p" className="page__back">
             <Link className="c-link c-link--secondary" href="/projecten">
               Alle projecten
             </Link>
-          </p>
-        </FadeIn>
-        <FadeIn className="col-xs-12 col-sm-4" delay={120}>
+          </FadeIn>
+        </div>
+        <FadeIn className="col-xs-12 col-sm-4">
           <dl className="page__facts">
             {facts.map(([term, value]) => (
-              <div key={term}>
+              <FadeIn key={term}>
                 <dt>{term}</dt>
                 <dd>{value}</dd>
-              </div>
+              </FadeIn>
             ))}
           </dl>
         </FadeIn>
       </div>
       <section className="page__section page__more" aria-labelledby="more-projects">
-        <h2 id="more-projects">Meer projecten</h2>
+        <RevealHeading as="h2" id="more-projects">
+          Meer projecten
+        </RevealHeading>
         <ProjectTeasers projects={getMoreProjects(project.slug)} heading="h3" />
       </section>
     </article>

@@ -1,0 +1,92 @@
+@use "variables" as *;
+
+// Appear animations. FadeIn sets data-reveal: "hidden" until its turn, then "shown".
+// "now" plays as a CSS animation on load, for content at the top of a page.
+// --enter-delay is set by PageTransition, so nothing plays behind the panel.
+
+.fade-in {
+  transition: opacity 0.8s $ease, transform 0.8s $ease;
+
+  &[data-reveal='hidden'] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: none;
+  }
+
+  &[data-reveal='now'] {
+    animation: fade-in 0.8s $ease calc(var(--enter-delay, 0ms) + var(--reveal-delay, 0ms)) backwards;
+  }
+}
+
+// Each word slides up from behind its own mask. The padding, cancelled by the
+// margin, keeps letters that stick out from being cut off.
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  max-width: calc(100% + 0.2em);
+  padding: 0.2em 0.1em;
+  margin: -0.2em -0.1em;
+  font-family: inherit;
+}
+
+.word__inner {
+  display: inline-block;
+  vertical-align: top;
+  font-family: inherit;
+  transition: transform 1s $ease var(--word-delay, 0ms);
+
+  [data-reveal='hidden'] & {
+    transform: translateY(150%);
+    transition: none;
+  }
+
+  [data-reveal='now'] & {
+    animation: word-in 1s $ease calc(var(--enter-delay, 0ms) + var(--reveal-delay, 0ms) + var(--word-delay, 0ms)) backwards;
+  }
+}
+
+// The sparkle pops in once its word has landed
+.title__icon {
+  transition: opacity 0.6s $ease 0.5s, scale 0.6s $ease 0.5s;
+
+  [data-reveal='hidden'] & {
+    opacity: 0;
+    scale: 0.4;
+    transition: none;
+  }
+
+  [data-reveal='now'] & {
+    animation: sparkle-in 0.6s $ease calc(var(--enter-delay, 0ms) + 0.6s) backwards;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes word-in {
+  from {
+    transform: translateY(150%);
+  }
+}
+
+@keyframes sparkle-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in[data-reveal],
+  [data-reveal] .word__inner,
+  [data-reveal] .title__icon {
+    opacity: 1;
+    transform: none;
+    scale: none;
+  }
+}

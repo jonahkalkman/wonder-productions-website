@@ -1,14 +1,16 @@
 import type { ReactNode } from "react";
-import { FadeIn } from "./FadeIn";
+import { RevealHeading } from "./RevealHeading";
 
 export function TextPage({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="c-page section container">
       <div className="row">
-        <FadeIn className="col-xs-12" immediate>
-          <h1 className="page__title">{title}</h1>
+        <div className="col-xs-12">
+          <RevealHeading as="h1" className="page__title" immediate>
+            {title}
+          </RevealHeading>
           <div className="page__body">{children}</div>
-        </FadeIn>
+        </div>
       </div>
     </div>
   );

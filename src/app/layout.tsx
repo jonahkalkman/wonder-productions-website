@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="nl" className={`${croissant.variable} ${fira.variable}`} data-scroll-behavior="smooth">
       <body>
         <noscript>
-          <style>{".fade-in{opacity:1!important;transform:none!important}"}</style>
+          <style>{"[data-reveal],[data-reveal] *{opacity:1!important;transform:none!important}"}</style>
         </noscript>
         <a className="skip-link" href="#content">
           Naar de inhoud

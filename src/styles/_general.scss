@@ -83,17 +83,6 @@ span {
   }
 }
 
-.fade-in {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.9s $ease, transform 0.9s $ease;
-
-  &--active {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 // Every link, and buttons that look like one, softens on hover
 a:not(.c-button),
 .c-link {
@@ -103,18 +92,6 @@ a:not(.c-button),
     &:hover {
       opacity: 0.6;
     }
-  }
-}
-
-// Same movement as a CSS animation, for content visible on load
-.fade-in-now {
-  animation: fade-in 0.9s $ease backwards;
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
   }
 }
 
@@ -141,10 +118,5 @@ button {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  .fade-in {
-    transform: none;
-    opacity: 1;
   }
 }

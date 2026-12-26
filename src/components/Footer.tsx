@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { projects } from "@/content/projects";
 import { footer, type NavItem, navigation, projectsSection, site } from "@/content/site";
+import { FadeIn } from "./FadeIn";
+import { RevealText } from "./RevealText";
 
 const projectLinks = [
   ...projects.slice(0, 3).map(({ slug, title }) => ({ title, href: `/projecten/${slug}` })),
@@ -9,8 +11,10 @@ const projectLinks = [
 
 function FooterList({ title, items }: { title: string; items: NavItem[] }) {
   return (
-    <nav aria-label={`${title} (footer)`}>
-      <h2 className="footer__title">{title}</h2>
+    <FadeIn as="nav" aria-label={`${title} (footer)`}>
+      <h2 className="footer__title">
+        <RevealText>{title}</RevealText>
+      </h2>
       <ul className="footer__list">
         {items.map((item) => (
           <li key={item.href}>
@@ -20,7 +24,7 @@ function FooterList({ title, items }: { title: string; items: NavItem[] }) {
           </li>
         ))}
       </ul>
-    </nav>
+    </FadeIn>
   );
 }
 
@@ -28,15 +32,17 @@ export function Footer() {
   return (
     <footer id="footer" className="c-footer section container">
       <div className="footer__grid">
-        <div className="footer__brand">
+        <FadeIn className="footer__brand">
           <img className="footer__logo" src="/images/logo-footer.svg" alt="" width={84} height={96} />
           <p className="footer__text">{footer.text}</p>
-        </div>
+        </FadeIn>
         <FooterList title="Navigatie" items={navigation} />
         <FooterList title="Werkwijze" items={footer.procedure} />
         <FooterList title="Projecten" items={projectLinks} />
-        <div>
-          <h2 className="footer__title">Contact</h2>
+        <FadeIn>
+          <h2 className="footer__title">
+            <RevealText>Contact</RevealText>
+          </h2>
           <ul className="footer__list">
             <li>
               <a className="footer__link" href={`mailto:${site.email}`}>
@@ -50,9 +56,9 @@ export function Footer() {
           <Link className="c-link c-link--secondary footer__cta" href={footer.contact.cta.href}>
             {footer.contact.cta.title}
           </Link>
-        </div>
+        </FadeIn>
       </div>
-      <div className="footer__bottom">
+      <FadeIn className="footer__bottom">
         <span>
           © {new Date().getFullYear()} {site.name} - Alle rechten voorbehouden
         </span>
@@ -65,7 +71,7 @@ export function Footer() {
             </li>
           ))}
         </ul>
-      </div>
+      </FadeIn>
     </footer>
   );
 }

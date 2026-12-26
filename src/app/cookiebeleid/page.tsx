@@ -1,3 +1,4 @@
+import { FadeIn } from "@/components/FadeIn";
 import { TextPage } from "@/components/TextPage";
 import { pageMetadata } from "@/lib/seo";
 
@@ -12,11 +13,11 @@ export const metadata = pageMetadata({
 export default function CookiePage() {
   return (
     <TextPage title="Cookiebeleid">
-      <p>
+      <FadeIn as="p">
         <em>Dit is een voorbeeldtekst.</em>
-      </p>
-      <p>Deze website plaatst geen cookies en gebruikt geen trackers of statistieken van derden.</p>
-      <p>Verandert dat, dan leggen we op deze pagina uit welke cookies we gebruiken en waarom.</p>
+      </FadeIn>
+      <FadeIn as="p">Deze website plaatst geen cookies en gebruikt geen trackers of statistieken van derden.</FadeIn>
+      <FadeIn as="p">Verandert dat, dan leggen we op deze pagina uit welke cookies we gebruiken en waarom.</FadeIn>
     </TextPage>
   );
 }

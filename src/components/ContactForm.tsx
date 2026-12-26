@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { type ContactState, sendContact } from "@/app/actions";
+import { FadeIn } from "./FadeIn";
 
 const initialState: ContactState = { status: "idle" };
 
@@ -35,24 +36,26 @@ export function ContactForm() {
 
   return (
     <form action={action} noValidate>
-      <div className="contact__field">
+      <FadeIn className="contact__field">
         <input className="contact__input" type="text" autoComplete="name" {...field("name", "Naam")} />
         {error("name")}
-      </div>
-      <div className="contact__field">
+      </FadeIn>
+      <FadeIn className="contact__field">
         <input className="contact__input" type="email" autoComplete="email" {...field("email", "E-mailadres")} />
         {error("email")}
-      </div>
-      <div className="contact__field">
+      </FadeIn>
+      <FadeIn className="contact__field">
         <textarea className="contact__textarea" {...field("message", "Bericht")} />
         {error("message")}
-      </div>
+      </FadeIn>
       <div className="contact__honeypot" aria-hidden="true">
         <input type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <button type="submit" className="c-button c-button--accent contact__submit" disabled={pending}>
-        {pending ? "Versturen…" : "Versturen"}
-      </button>
+      <FadeIn>
+        <button type="submit" className="c-button c-button--accent contact__submit" disabled={pending}>
+          {pending ? "Versturen…" : "Versturen"}
+        </button>
+      </FadeIn>
       {state.message && (
         <p className="contact__error" role="alert">
           {state.message}

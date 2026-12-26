@@ -11,7 +11,7 @@ export function About() {
             <Title className="about__title" sand>
               {about.title}
             </Title>
-            <FadeIn as="p" className="about__description" delay={120}>
+            <FadeIn as="p" className="about__description">
               {about.text}
             </FadeIn>
           </div>

@@ -42,7 +42,7 @@ export function Clients() {
   return (
     <section id="clients" className="section container" aria-label="Opdrachtgevers">
       <div className="clients__grid">
-        {clients.map(({ name, kind, mark, url }, index) => {
+        {clients.map(({ name, kind, mark, url }) => {
           const logo = (
             <>
               <svg viewBox="0 0 72 72" fill="currentColor" aria-hidden="true">
@@ -53,7 +53,7 @@ export function Clients() {
             </>
           );
           return (
-            <FadeIn key={name} delay={(index % 3) * 120}>
+            <FadeIn key={name}>
               {url ? (
                 <a className="clients__logo" href={url} target="_blank" rel="noopener">
                   {logo}

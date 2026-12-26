@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/projects";
+import { RevealText } from "./RevealText";
 
 type Props = Pick<Project, "slug" | "title" | "displayTitle" | "summary" | "image" | "imageAlt">;
 
@@ -17,7 +18,9 @@ export function ProjectCard({ slug, title, displayTitle, summary, image, imageAl
         sizes="(max-width: 600px) 100vw, (max-width: 800px) 50vw, 33vw"
       />
       <div className="projects__text">
-        <h3>{displayTitle ?? title}</h3>
+        <h3>
+          <RevealText>{displayTitle ?? title}</RevealText>
+        </h3>
         <p>{summary}</p>
       </div>
     </Link>

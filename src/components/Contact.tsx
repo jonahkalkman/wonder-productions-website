@@ -10,13 +10,13 @@ export function Contact() {
         <Title className="contact__title" sand>
           {contact.title}
         </Title>
-        <FadeIn as="p" className="contact__intro" delay={120}>
+        <FadeIn as="p" className="contact__intro">
           {contact.text}
         </FadeIn>
         <div className="row center-xs">
-          <FadeIn className="contact__form" delay={200}>
+          <div className="contact__form">
             <ContactForm />
-          </FadeIn>
+          </div>
         </div>
       </div>
     </section>

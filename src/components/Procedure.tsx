@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { procedure } from "@/content/site";
 import { FadeIn } from "./FadeIn";
+import { RevealText } from "./RevealText";
 import { Title } from "./Title";
 
 export function Procedure() {
@@ -15,11 +16,13 @@ export function Procedure() {
             <div key={item.id} id={item.id} className="row middle-xs">
               <FadeIn className="col-xs-12 col-sm-6">
                 <div className={`procedure__item ${flipped ? "procedure__item--blue" : ""}`}>
-                  <h3 className="item__title">{item.title}</h3>
+                  <h3 className="item__title">
+                    <RevealText>{item.title}</RevealText>
+                  </h3>
                   <p>{item.text}</p>
                 </div>
               </FadeIn>
-              <FadeIn className={`col-xs-12 col-sm-6 ${flipped ? "first-sm" : ""}`} delay={120}>
+              <FadeIn className={`col-xs-12 col-sm-6 ${flipped ? "first-sm" : ""}`}>
                 <Image
                   className="procedure__image"
                   src={item.image}
