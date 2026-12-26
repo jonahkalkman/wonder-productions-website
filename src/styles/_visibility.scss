@@ -1,0 +1,37 @@
+@use "variables" as *;
+
+.hide-sm {
+  @media (min-width: $sm-start) {
+    display: none !important;
+  }
+}
+
+.hide-xs-only {
+  @media (max-width: $xs-max) {
+    display: none !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 8px 16px;
+  background-color: $secondary-color;
+  color: $primary-color;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}

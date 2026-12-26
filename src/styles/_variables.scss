@@ -1,0 +1,15 @@
+// Palette
+$primary-color: #f0e6dc;
+$secondary-color: #41418c;
+$active-color: #eb9b64;
+
+// Loaded with next/font in src/app/layout.tsx
+$primary-font: var(--font-croissant), serif;
+$secondary-font: var(--font-fira), sans-serif;
+
+// Grid
+$grid-columns: 12;
+$gutter: 1.5rem;
+$content-well-max-width: 100rem;
+$xs-max: 50rem;
+$sm-start: 50.0625rem; // 1px past $xs-max, so exactly one of the two always applies

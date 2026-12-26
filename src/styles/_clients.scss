@@ -1,0 +1,49 @@
+@use "variables" as *;
+
+.c-clients {
+  padding-top: 100px;
+
+  @media (max-width: 50rem) {
+    padding-top: 50px;
+  }
+}
+
+.clients__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: $secondary-color;
+  text-align: center;
+
+  svg {
+    width: 72px;
+    height: 72px;
+
+    @media (max-width: 50rem) {
+      width: 48px;
+      height: 48px;
+    }
+  }
+}
+
+.clients__name {
+  font-family: $primary-font;
+  font-size: 22px;
+  line-height: 1.2;
+
+  @media (max-width: 50rem) {
+    font-size: 14px;
+  }
+}
+
+.clients__kind {
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  @media (max-width: 50rem) {
+    display: none;
+  }
+}
