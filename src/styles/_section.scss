@@ -1,0 +1,35 @@
+@use "variables" as *;
+
+.section {
+  padding-block: $section-space;
+
+  // Follows a section with the same background: the space above is already there.
+  &--follow {
+    padding-top: 0;
+    scroll-margin-top: $stack-space;
+  }
+
+  // Full-width blue panel with the star border. The border and its margin count
+  // towards the section space, so the content sits exactly as far in as elsewhere.
+  &--framed {
+    padding: 16px;
+    background-color: $secondary-color;
+    color: $primary-color;
+    text-align: center;
+
+    p {
+      color: $primary-color;
+    }
+  }
+}
+
+.section__frame {
+  padding-block: calc(#{$section-space} - 26px);
+  border: 10px solid transparent;
+  border-image: url('/images/border.png') 30 / 30px round;
+}
+
+.section__title {
+  margin-bottom: $heading-space;
+  text-align: center;
+}

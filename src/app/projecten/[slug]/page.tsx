@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FadeIn } from "@/components/FadeIn";
 import { getProject, projects } from "@/content/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -29,11 +30,13 @@ export default async function ProjectPage({ params }: Props) {
   ];
 
   return (
-    <article className="c-page container">
+    <article className="c-page section container">
       <div className="row">
-        <div className="col-xs-12">
+        <FadeIn className="col-xs-12" immediate>
           <h1 className="page__title">{project.title}</h1>
           <p>{project.summary}</p>
+        </FadeIn>
+        <FadeIn className="col-xs-12" delay={120} immediate>
           <Image
             className="page__image"
             src={project.image}
@@ -43,8 +46,8 @@ export default async function ProjectPage({ params }: Props) {
             sizes="(max-width: 1366px) 100vw, 1366px"
             preload
           />
-        </div>
-        <div className="col-xs-12 col-sm-8">
+        </FadeIn>
+        <FadeIn className="col-xs-12 col-sm-8">
           <div className="page__body">
             {project.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -55,8 +58,8 @@ export default async function ProjectPage({ params }: Props) {
               Alle projecten
             </Link>
           </p>
-        </div>
-        <div className="col-xs-12 col-sm-4">
+        </FadeIn>
+        <FadeIn className="col-xs-12 col-sm-4" delay={120}>
           <dl className="page__facts">
             {facts.map(([term, value]) => (
               <div key={term}>
@@ -65,7 +68,7 @@ export default async function ProjectPage({ params }: Props) {
               </div>
             ))}
           </dl>
-        </div>
+        </FadeIn>
       </div>
     </article>
   );

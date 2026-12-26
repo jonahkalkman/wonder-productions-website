@@ -1,13 +1,5 @@
 @use "variables" as *;
 
-.c-clients {
-  padding-top: 100px;
-
-  @media (max-width: 50rem) {
-    padding-top: 50px;
-  }
-}
-
 .clients__logo {
   display: flex;
   flex-direction: column;

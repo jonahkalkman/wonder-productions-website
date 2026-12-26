@@ -1,6 +1,11 @@
 @use "variables" as *;
 
 
+// Keeps the sparkle attached to the last word
+.title__end {
+  font-family: inherit;
+  white-space: nowrap;
+}
 
 .title__icon {
   position: absolute;

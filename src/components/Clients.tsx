@@ -40,9 +40,9 @@ export function Clients() {
   if (clients.length === 0) return null;
 
   return (
-    <section id="clients" className="c-clients container" aria-label="Opdrachtgevers">
-      <FadeIn className="row center-xs">
-        {clients.map(({ name, kind, mark, url }) => {
+    <section id="clients" className="section container" aria-label="Opdrachtgevers">
+      <div className="row center-xs">
+        {clients.map(({ name, kind, mark, url }, index) => {
           const logo = (
             <>
               <svg viewBox="0 0 72 72" fill="currentColor" aria-hidden="true">
@@ -53,7 +53,7 @@ export function Clients() {
             </>
           );
           return (
-            <div key={name} className="col-xs-4">
+            <FadeIn key={name} className="col-xs-4" delay={(index % 3) * 120}>
               {url ? (
                 <a className="clients__logo" href={url} target="_blank" rel="noopener">
                   {logo}
@@ -61,10 +61,10 @@ export function Clients() {
               ) : (
                 <div className="clients__logo">{logo}</div>
               )}
-            </div>
+            </FadeIn>
           );
         })}
-      </FadeIn>
+      </div>
     </section>
   );
 }

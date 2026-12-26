@@ -50,7 +50,7 @@ export function ContactForm() {
       <div className="contact__honeypot" aria-hidden="true">
         <input type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <button type="submit" className="c-link c-link--secondary contact__submit" disabled={pending}>
+      <button type="submit" className="c-button c-button--accent contact__submit" disabled={pending}>
         {pending ? "Versturen…" : "Versturen"}
       </button>
       {state.message && (

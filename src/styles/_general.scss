@@ -6,6 +6,11 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: $header-height-scrolled;
+
+  @media (max-width: $xs-max) {
+    scroll-padding-top: $header-height-mobile;
+  }
 }
 
 body {
@@ -13,6 +18,8 @@ body {
   color: $secondary-color;
   font-family: $primary-font;
   margin: 0;
+  padding-top: $header-height; // room for the fixed header
+  -webkit-font-smoothing: antialiased;
   cursor: url('/images/cursor.png') 12 12, auto;
 
   &.fixed {
@@ -20,19 +27,20 @@ body {
   }
 
   @media (max-width: 50rem) {
+    padding-top: $header-height-mobile;
     text-align: center;
   }
 }
 
 p, a {
-  font-size: 22px; 
-  line-height: 150%;
+  font-size: 20px;
+  line-height: 1.6;
   color: $secondary-color;
   font-family: $secondary-font;
   margin: 0;
 
   @media (max-width: 50rem) {
-    font-size: 16px;
+    font-size: 17px;
   }
 }
 
@@ -53,31 +61,21 @@ li {
 }
 
 h1 {
-  font-size: 48px;
+  font-size: clamp(2.1rem, 5vw, 4rem);
 }
 
 h2 {
-  font-size: 40px;
-
-  @media (max-width: 50rem) {
-    font-size: 30px;
-  }
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
 }
 
 h3 {
-  font-size: 30px;
-
-  @media (max-width: 50rem) {
-    font-size: 25px;
-  }
-}
-
-h4 {
-  font-size: 20px;
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
 }
 
 h1, h2, h3, h4 {
   text-transform: uppercase;
+  line-height: 1.12;
+  text-wrap: balance;
   margin: 0;
 }
 
@@ -87,18 +85,42 @@ span {
 
 .col-xs-12 {
   @media (max-width: 50rem) {
-    padding: 1rem 0;
+    padding-inline: 0;
   }
 }
 
 .fade-in {
-  transition: opacity 1s ease-in-out, transform 1s ease-in-out;
-  transform: translateY(-20px);
   opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s $ease, transform 0.9s $ease;
 
   &--active {
-    transform: translateY(0px);
     opacity: 1;
+    transform: none;
+  }
+}
+
+// Every link, and buttons that look like one, softens on hover
+a:not(.c-button),
+.c-link {
+  transition: opacity 0.4s $ease;
+
+  @media (hover: hover) {
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+}
+
+// Same movement as a CSS animation, for content visible on load
+.fade-in-now {
+  animation: fade-in 0.9s $ease backwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
   }
 }
 
@@ -121,8 +143,13 @@ button {
     scroll-behavior: auto;
   }
 
+  *,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
   .fade-in {
-    transition: none;
     transform: none;
     opacity: 1;
   }

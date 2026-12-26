@@ -1,117 +1,79 @@
 @use "variables" as *;
 
-.c-projects {
-  padding-bottom: 100px;
-
-  @media (max-width: 50rem) {
-    padding-bottom: 50px;
-  }
-  
-  p {
-    font-size: 20px;
-  }
-}
-
-.projects__title {
-  text-align: center;
-}
-
 .projects__item {
   position: relative;
+  overflow: hidden;
+  border-radius: $radius;
+  isolation: isolate;
 
   // Keeps "Bekijk project" readable on any image.
   &::after {
     content: '';
     position: absolute;
     inset: 55% 0 0;
-    background: linear-gradient(transparent, rgba(34, 34, 79, 0.92) 75%);
-    border-radius: 0 0 5px 5px;
+    background: linear-gradient(transparent, rgba($ink-color, 0.92) 75%);
     pointer-events: none;
+  }
+
+  &:hover .projects__image {
+    transform: scale(1.05);
   }
 }
 
 .projects__image {
   display: block;
-  height: 300px;
   width: 100%;
+  height: 320px;
   object-fit: cover;
-  border-radius: 5px;
-}
-
-.projects__overlay {
-  display: flex;
-  position: absolute;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-direction: column;
-  inset: 0;
-  z-index: 1;
-  overflow-y: auto;
-  background: rgba(240, 230, 220, 0.93);
-  border-radius: 5px;
-  padding: 32px 30px;
-  width: 100%;
-
-  @media (max-width: 50rem) {
-    align-items: center;
-  }
-}
-
-.overlay__content {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-bottom: 16px;
-  width: 100%;
-
-  @media (max-width: 50rem) {
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
+  transition: transform 1.2s $ease;
 }
 
 .projects__open-button {
   position: absolute;
-  bottom: 30px;
-  right: 30px;
+  right: 24px;
+  bottom: 24px;
   z-index: 1;
-  font-size: 18px; 
-  font-family: $primary-font;
-  text-transform: uppercase;
-  color: $active-color;
-  transition: color 0.4s ease-in-out;
-  width: fit-content;
+  transition: opacity 0.3s $ease;
 
-  &::after {
-    content: '';
-    height: 2px;
-    width: 100%;
-    position: absolute;
-    display: block;
-    bottom: -2px;
-    background-color: $active-color;
-    transition: all 0.4s ease-in-out;
-  }
-
-  &:hover {
-    color: rgba(235,155,100, 0.6);
-
-    &::after {
-      background-color: rgba(235,155,100, 0.6);
-    }
+  &[inert] {
+    opacity: 0;
   }
 }
 
-.projects__actions {
+.projects__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-}
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-y: auto;
+  padding: 28px;
+  background-color: rgba($primary-color, 0.95);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s $ease, visibility 0s 0.5s;
 
-// Three narrow columns on small tablets.
-@media (min-width: $sm-start) and (max-width: 75rem) {
-  .projects__overlay {
+  &--active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s $ease, visibility 0s;
+  }
+
+  p {
+    margin-top: 8px;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  @media (max-width: $xs-max) {
+    align-items: center;
+  }
+
+  // Three narrow columns on small tablets
+  @media (min-width: $sm-start) and (max-width: 75rem) {
     padding: 20px 16px;
 
     h3 {
@@ -121,11 +83,12 @@
 
     p {
       font-size: 17px;
-      line-height: 135%;
     }
   }
+}
 
-  .projects__open-button {
-    right: 20px;
-  }
+.projects__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
 }

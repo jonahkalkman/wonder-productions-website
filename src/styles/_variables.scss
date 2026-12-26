@@ -13,3 +13,16 @@ $gutter: 1.5rem;
 $content-well-max-width: 100rem;
 $xs-max: 50rem;
 $sm-start: 50.0625rem; // 1px past $xs-max, so exactly one of the two always applies
+
+// Spacing. Every section uses $section-space; nothing sets its own outer padding.
+$section-space: clamp(4rem, 9vw, 8rem); // section edge to content
+$heading-space: clamp(2rem, 4vw, 3.5rem); // section heading to content
+$stack-space: clamp(2rem, 4vw, 3rem); // between rows of cards or columns
+$header-height: 7.5rem;
+$header-height-scrolled: 4.75rem;
+$header-height-mobile: 4.5rem;
+
+// Shape and motion
+$radius: 1rem;
+$ink-color: #22224f;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);

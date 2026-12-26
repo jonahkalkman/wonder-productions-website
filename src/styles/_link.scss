@@ -1,47 +1,58 @@
 @use "variables" as *;
 
-.c-link { 
+.c-link {
   position: relative;
   display: inline-block;
-  font-size: 18px; 
   font-family: $primary-font;
+  font-size: 18px;
   text-transform: uppercase;
   color: $secondary-color;
-  transition: color 0.4s ease-in-out;
 
   &::after {
     content: '';
-    height: 2px;
-    width: 100%;
     position: absolute;
-    display: block;
-    bottom: -2px;
-    background-color: $secondary-color;
-    transition: all 0.4s ease-in-out;
+    inset: auto 0 -2px;
+    height: 2px;
+    background-color: currentColor;
+    transform-origin: right;
+    transition: transform 0.5s $ease;
   }
 
-  &:hover {
-    color: rgba(65,65,140, 0.5);
-
-    &::after {
-      width: 0%;
-      background-color: rgba(65,65,140, 0.5);
-    }
+  &:hover::after {
+    transform: scaleX(0);
   }
 
   &--secondary {
     color: $active-color;
+  }
+}
 
-    &::after {
-      background-color: $active-color;
-    }
+.c-button {
+  display: inline-block;
+  padding: 14px 30px;
+  border-radius: 999px;
+  background-color: $secondary-color;
+  color: $primary-color;
+  font-family: $primary-font;
+  font-size: 17px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  transition: background-color 0.4s $ease, color 0.4s $ease;
+
+  &:hover {
+    background-color: $ink-color;
+  }
+
+  &--accent {
+    background-color: $active-color;
+    color: $ink-color;
 
     &:hover {
-      color: rgba(235,155,100, 0.6);
-  
-      &::after {
-        background-color: rgba(235,155,100, 0.6);
-      }
+      background-color: $primary-color;
     }
+  }
+
+  &:disabled {
+    opacity: 0.6;
   }
 }

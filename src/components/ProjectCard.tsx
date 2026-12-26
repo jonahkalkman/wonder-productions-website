@@ -2,13 +2,22 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { Project } from "@/content/projects";
 
 type Props = Pick<Project, "slug" | "title" | "summary" | "image" | "imageAlt">;
 
 export function ProjectCard({ slug, title, summary, image, imageAlt }: Props) {
   const [open, setOpen] = useState(false);
+  const readMore = useRef<HTMLAnchorElement>(null);
+  const openButton = useRef<HTMLButtonElement>(null);
+
+  // Render first, so the element that receives focus is no longer inert.
+  const toggle = (next: boolean) => {
+    flushSync(() => setOpen(next));
+    (next ? readMore : openButton).current?.focus({ preventScroll: true });
+  };
 
   return (
     <div className="projects__item">
@@ -20,26 +29,29 @@ export function ProjectCard({ slug, title, summary, image, imageAlt }: Props) {
         height={900}
         sizes="(max-width: 800px) 100vw, 33vw"
       />
-      {open ? (
-        <div className="projects__overlay">
-          <div className="overlay__content">
-            <h3>{title}</h3>
-            <p>{summary}</p>
-          </div>
-          <div className="projects__actions">
-            <Link className="c-link" href={`/projecten/${slug}`} autoFocus>
-              Lees meer
-            </Link>
-            <button type="button" className="c-link c-link--secondary" onClick={() => setOpen(false)}>
-              Sluiten
-            </button>
-          </div>
+      <button
+        ref={openButton}
+        type="button"
+        className="c-link c-link--secondary projects__open-button"
+        inert={open}
+        onClick={() => toggle(true)}
+      >
+        Bekijk project<span className="visually-hidden">: {title}</span>
+      </button>
+      <div className={`projects__overlay ${open ? "projects__overlay--active" : ""}`} inert={!open}>
+        <div>
+          <h3>{title}</h3>
+          <p>{summary}</p>
         </div>
-      ) : (
-        <button type="button" className="projects__open-button" onClick={() => setOpen(true)}>
-          Bekijk project<span className="visually-hidden">: {title}</span>
-        </button>
-      )}
+        <div className="projects__actions">
+          <Link ref={readMore} className="c-link" href={`/projecten/${slug}`}>
+            Lees meer
+          </Link>
+          <button type="button" className="c-link c-link--secondary" onClick={() => toggle(false)}>
+            Sluiten
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
