@@ -55,6 +55,32 @@
   }
 }
 
+// Text, specs, link. Wide screens put the specs on the right, with the link
+// staying under the text on the left.
+.page__details {
+  display: grid;
+
+  .page__facts {
+    margin-top: $stack-space;
+  }
+
+  @media (min-width: $sm-start) {
+    grid-template-columns: 1fr calc(100% / 3 - 2rem); // 8 and 4 of the 12 columns
+    grid-template-rows: auto 1fr;
+    column-gap: 2 * $gutter;
+
+    .page__facts {
+      grid-area: 1 / 2 / 3 / 3;
+      align-self: start;
+      margin-top: 0;
+    }
+
+    .page__back {
+      grid-area: 2 / 1;
+    }
+  }
+}
+
 .page__facts {
   display: grid;
   gap: 24px;

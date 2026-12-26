@@ -73,30 +73,30 @@ export default async function ProjectPage({ params }: Props) {
             preload
           />
         </FadeIn>
-        <div className="col-xs-12 col-sm-8">
-          <div className="page__body">
-            {project.body.map((paragraph) => (
-              <FadeIn as="p" key={paragraph}>
-                {paragraph}
-              </FadeIn>
-            ))}
+        <div className="col-xs-12">
+          <div className="page__details">
+            <div className="page__body">
+              {project.body.map((paragraph) => (
+                <FadeIn as="p" key={paragraph}>
+                  {paragraph}
+                </FadeIn>
+              ))}
+            </div>
+            <FadeIn as="dl" className="page__facts">
+              {facts.map(([term, value]) => (
+                <FadeIn key={term}>
+                  <dt>{term}</dt>
+                  <dd>{value}</dd>
+                </FadeIn>
+              ))}
+            </FadeIn>
+            <FadeIn as="p" className="page__back">
+              <Link className="c-link c-link--secondary" href="/projecten">
+                Alle projecten
+              </Link>
+            </FadeIn>
           </div>
-          <FadeIn as="p" className="page__back">
-            <Link className="c-link c-link--secondary" href="/projecten">
-              Alle projecten
-            </Link>
-          </FadeIn>
         </div>
-        <FadeIn className="col-xs-12 col-sm-4">
-          <dl className="page__facts">
-            {facts.map(([term, value]) => (
-              <FadeIn key={term}>
-                <dt>{term}</dt>
-                <dd>{value}</dd>
-              </FadeIn>
-            ))}
-          </dl>
-        </FadeIn>
       </div>
       <section className="page__section page__more" aria-labelledby="more-projects">
         <RevealHeading as="h2" id="more-projects">
