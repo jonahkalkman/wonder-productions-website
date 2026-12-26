@@ -6,22 +6,24 @@ import { Title } from "./Title";
 
 export function Hero() {
   return (
-    <FadeIn as="section" className="c-hero container">
+    <section className="c-hero section container">
       <div className="row middle-xs">
         <div className="hero__content col-xs-12 col-sm-7">
-          <Title as="h1" className="content__title">
+          <Title as="h1" immediate className="content__title">
             {hero.title}
           </Title>
-          <Link className="c-link content__link" href={hero.linkOne.href}>
-            {hero.linkOne.title}
-          </Link>
-          <Link className="c-link c-link--secondary" href={hero.linkTwo.href}>
-            {hero.linkTwo.title}
-          </Link>
+          <FadeIn className="hero__actions" delay={150} immediate>
+            <Link className="c-button" href={hero.linkOne.href}>
+              {hero.linkOne.title}
+            </Link>
+            <Link className="c-link c-link--secondary" href={hero.linkTwo.href}>
+              {hero.linkTwo.title}
+            </Link>
+          </FadeIn>
         </div>
-        <div className="col-xs-12 col-sm-5 hide-xs-only">
-          <Image className="hero__image" src={hero.image} alt={hero.imageAlt} width={900} height={1000} sizes="40vw" loading="eager" />
-        </div>
+        <FadeIn className="col-xs-12 col-sm-5 hero__visual" delay={250} immediate>
+          <Image className="hero__image" src={hero.image} alt={hero.imageAlt} width={900} height={1000} sizes="(max-width: 800px) 90vw, 40vw" loading="eager" />
+        </FadeIn>
       </div>
       <a className="hero__scroll" href="#about" aria-label="Scroll naar beneden">
         <svg width="29" height="45" fill="none" aria-hidden="true">
@@ -29,6 +31,6 @@ export function Hero() {
           <rect className="scroll__mouse" x="11" y="7" width="6" height="10" rx="3" fill="#41418C" />
         </svg>
       </a>
-    </FadeIn>
+    </section>
   );
 }
