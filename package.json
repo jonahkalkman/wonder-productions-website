@@ -2,6 +2,7 @@
   "name": "wonder-productions-website",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
