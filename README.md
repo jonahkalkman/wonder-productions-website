@@ -36,6 +36,20 @@ Use `bun add <package>` to add a dependency, and commit `bun.lock` with it.
 
 All copy, clients and projects are mock content. The cookie and privacy pages are placeholders.
 
+## Hosting on Cloudflare
+
+The site runs as one Cloudflare Worker, built with [OpenNext](https://opennext.js.org/cloudflare).
+Settings are in `wrangler.jsonc` and `open-next.config.ts`.
+
+```bash
+bunx wrangler login   # once per computer
+bun run preview       # build and run the Worker locally
+bun run deploy        # build and publish
+```
+
+`SITE_URL` is read while building: `SITE_URL=https://www.example.nl bun run deploy`.
+`CONTACT_WEBHOOK_URL` is read while running: `bunx wrangler secret put CONTACT_WEBHOOK_URL`.
+
 ## Search engines
 
 Set `SITE_URL` to the public address (for example `https://www.example.nl`) when building the live site.
