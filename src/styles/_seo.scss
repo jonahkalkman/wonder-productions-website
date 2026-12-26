@@ -1,0 +1,58 @@
+@use "variables" as *;
+
+.c-breadcrumbs {
+  margin-bottom: 20px;
+  font-size: 16px;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (max-width: $xs-max) {
+      justify-content: center;
+    }
+  }
+
+  li + li::before {
+    content: '/';
+    margin-inline: 10px;
+    opacity: 0.5;
+  }
+}
+
+.c-teasers {
+  margin-block: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.teaser {
+  display: block;
+
+  &:hover .teaser__image {
+    transform: scale(1.02);
+  }
+}
+
+.teaser__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: $radius;
+  transition: transform 1.2s $ease;
+}
+
+.teaser__title {
+  margin: 20px 0 6px;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+}
+
+.teaser__meta {
+  margin-top: 6px;
+  font-size: 16px;
+}

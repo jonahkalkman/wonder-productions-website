@@ -60,7 +60,16 @@
 }
 
 .content__title {
-  margin-bottom: $heading-space;
+  margin-bottom: clamp(12px, 2.4svh, 24px);
+}
+
+.hero__text {
+  max-width: 34rem;
+  margin-bottom: clamp(16px, 4svh, 40px);
+
+  @media (max-width: $xs-max) {
+    margin-inline: auto;
+  }
 }
 
 .hero__actions {

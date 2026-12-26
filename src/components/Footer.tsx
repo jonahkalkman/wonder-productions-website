@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { projects } from "@/content/projects";
-import { footer, type NavItem, navigation, site } from "@/content/site";
+import { footer, type NavItem, navigation, projectsSection, site } from "@/content/site";
 
-const projectLinks = projects.slice(0, 4).map(({ slug, title }) => ({ title, href: `/projecten/${slug}` }));
+const projectLinks = [
+  ...projects.slice(0, 3).map(({ slug, title }) => ({ title, href: `/projecten/${slug}` })),
+  projectsSection.link,
+];
 
 function FooterList({ title, items }: { title: string; items: NavItem[] }) {
   return (

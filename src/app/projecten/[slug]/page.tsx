@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FadeIn } from "@/components/FadeIn";
-import { getProject, projects } from "@/content/projects";
+import { JsonLd } from "@/components/JsonLd";
+import { ProjectTeasers } from "@/components/ProjectTeasers";
+import { getMoreProjects, getProject, projects } from "@/content/projects";
+import { pageMetadata, projectSchema } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,7 +19,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject((await params).slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  if (!project) return {};
+  return pageMetadata({
+    title: project.seoTitle,
+    description: project.seoDescription,
+    path: `/projecten/${project.slug}`,
+    image: project.shareImage,
+    imageAlt: project.imageAlt,
+    type: "article",
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -31,8 +43,15 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className="c-page section container">
+      <JsonLd data={projectSchema(project)} />
       <div className="row">
         <FadeIn className="col-xs-12" immediate>
+          <Breadcrumbs
+            crumbs={[
+              { title: "Projecten", href: "/projecten" },
+              { title: project.title, href: `/projecten/${project.slug}` },
+            ]}
+          />
           <h1 className="page__title">{project.title}</h1>
           <p>{project.summary}</p>
         </FadeIn>
@@ -54,7 +73,7 @@ export default async function ProjectPage({ params }: Props) {
             ))}
           </div>
           <p className="page__back">
-            <Link className="c-link c-link--secondary" href="/#projects">
+            <Link className="c-link c-link--secondary" href="/projecten">
               Alle projecten
             </Link>
           </p>
@@ -70,6 +89,10 @@ export default async function ProjectPage({ params }: Props) {
           </dl>
         </FadeIn>
       </div>
+      <section className="page__section page__more" aria-labelledby="more-projects">
+        <h2 id="more-projects">Meer projecten</h2>
+        <ProjectTeasers projects={getMoreProjects(project.slug)} heading="h3" />
+      </section>
     </article>
   );
 }

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/content/site";
+import { indexable, siteUrl } from "@/lib/seo";
 import "@/styles/main.scss";
 
 const croissant = localFont({
@@ -19,8 +20,16 @@ const fira = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: `${site.name} | Evenementen en belevingen`, template: `%s | ${site.name}` },
+  metadataBase: new URL(siteUrl),
+  title: { default: site.seoTitle, template: `%s | ${site.name}` },
   description: site.description,
+  applicationName: site.name,
+  // Phone numbers, dates and addresses should not turn into links by themselves.
+  formatDetection: { telephone: false, date: false, address: false },
+  robots: indexable
+    ? { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 }
+    : { index: false, follow: false },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
 export const viewport: Viewport = { themeColor: "#f0e6dc" };

@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
 import { TextPage } from "@/components/TextPage";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy policy" };
+// Placeholder copy: replace with reviewed text before launch, then remove noindex.
+export const metadata = pageMetadata({
+  title: "Privacy policy",
+  description: "Lees hoe Wonder Productions omgaat met de gegevens die je via het contactformulier deelt.",
+  path: "/privacy-policy",
+  noindex: true,
+});
 
-// Placeholder copy: replace with reviewed text before launch.
 export default function PrivacyPage() {
   return (
     <TextPage title="Privacy policy">

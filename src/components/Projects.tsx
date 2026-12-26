@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { projects } from "@/content/projects";
 import { projectsSection } from "@/content/site";
 import { FadeIn } from "./FadeIn";
@@ -17,6 +18,11 @@ export function Projects() {
           </FadeIn>
         ))}
       </div>
+      <FadeIn className="projects__all">
+        <Link className="c-button" href={projectsSection.link.href}>
+          {projectsSection.link.title}
+        </Link>
+      </FadeIn>
     </section>
   );
 }

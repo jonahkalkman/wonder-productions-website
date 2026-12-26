@@ -12,6 +12,9 @@ export function Hero() {
           <Title as="h1" immediate className="content__title">
             {hero.title}
           </Title>
+          <FadeIn as="p" className="hero__text" delay={80} immediate>
+            {hero.text}
+          </FadeIn>
           <FadeIn className="hero__actions" delay={150} immediate>
             <Link className="c-button" href={hero.linkOne.href}>
               {hero.linkOne.title}
@@ -22,7 +25,7 @@ export function Hero() {
           </FadeIn>
         </div>
         <FadeIn className="col-xs-12 col-sm-5 hero__visual" delay={250} immediate>
-          <Image className="hero__image" src={hero.image} alt={hero.imageAlt} width={900} height={1000} sizes="(max-width: 800px) 90vw, 40vw" loading="eager" />
+          <Image className="hero__image" src={hero.image} alt={hero.imageAlt} width={900} height={1000} sizes="(max-width: 800px) 90vw, 40vw" preload fetchPriority="high" />
         </FadeIn>
       </div>
       <a className="hero__scroll" href="#about" aria-label="Scroll naar beneden">

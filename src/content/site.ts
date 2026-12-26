@@ -7,8 +7,10 @@
 export const site = {
   name: "Wonder Productions",
   email: "info@wonderproductions.nl",
+  /** Homepage title and description in search results. */
+  seoTitle: "Magische evenementen en belevingen | Wonder Productions",
   description:
-    "Wonder Productions bedenkt, ontwerpt en produceert sprookjesachtige evenementen, voorstellingen en belevingen in heel Nederland.",
+    "Wonder Productions bedenkt, ontwerpt en produceert sprookjesachtige evenementen, voorstellingen en lichtroutes in heel Nederland. Vertel ons je idee.",
 };
 
 export type NavItem = { title: string; href: string };
@@ -22,6 +24,7 @@ export const navigation: NavItem[] = [
 
 export const hero = {
   title: "Wij maken wonderen werkelijkheid",
+  text: "Sprookjesachtige evenementen, voorstellingen en belevingen, van eerste idee tot laatste applaus.",
   image: "/images/scenes/hero.svg",
   imageAlt: "Illustratie van een verlicht kasteel onder een volle maan, met een pad vol lantaarns",
   linkOne: { title: "Bekijk onze projecten", href: "/#projects" },
@@ -29,7 +32,7 @@ export const hero = {
 };
 
 export const about = {
-  title: "Over Wonder",
+  title: "Over Wonder Productions",
   text: "Sinds 2017 bouwen wij werelden waar je even in mag verdwalen. Van een lichtroute door een winters bos tot een familievoorstelling op een kasteelplein: ons team van makers, ontwerpers en producenten bedenkt het verhaal, bouwt het decor en regelt alles daaromheen. Zodat jouw publiek maar één ding hoeft te doen: zich verwonderen.",
 };
 
@@ -80,7 +83,18 @@ export const procedure = {
   ],
 };
 
-export const projectsSection = { title: "Onze projecten" };
+export const projectsSection = {
+  title: "Onze projecten",
+  link: { title: "Alle projecten", href: "/projecten" },
+};
+
+export const projectsPage = {
+  title: "Onze projecten",
+  text: "Van een lichtroute door het bos tot een gala in een balzaal: bekijk welke evenementen, voorstellingen en tentoonstellingen we bedachten en produceerden voor kastelen, musea, festivals en vakantieparken.",
+  seoTitle: "Onze evenementen en projecten",
+  seoDescription:
+    "Bekijk onze projecten: lichtroutes, familievoorstellingen, festivals, gala's en tentoonstellingen die Wonder Productions bedacht, ontwierp en produceerde.",
+};
 
 export const contact = {
   title: "Neem contact op",

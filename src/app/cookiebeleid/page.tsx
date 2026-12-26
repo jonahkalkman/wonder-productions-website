@@ -1,9 +1,14 @@
-import type { Metadata } from "next";
 import { TextPage } from "@/components/TextPage";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Cookiebeleid" };
+// Placeholder copy: replace with reviewed text before launch, then remove noindex.
+export const metadata = pageMetadata({
+  title: "Cookiebeleid",
+  description: "Lees welke cookies de website van Wonder Productions gebruikt.",
+  path: "/cookiebeleid",
+  noindex: true,
+});
 
-// Placeholder copy: replace with reviewed text before launch.
 export default function CookiePage() {
   return (
     <TextPage title="Cookiebeleid">

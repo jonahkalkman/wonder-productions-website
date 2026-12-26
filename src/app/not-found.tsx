@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FadeIn } from "@/components/FadeIn";
 
-export const metadata: Metadata = { title: "Pagina niet gevonden" };
+export const metadata: Metadata = {
+  title: "Pagina niet gevonden",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

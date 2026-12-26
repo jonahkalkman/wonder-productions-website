@@ -1,0 +1,31 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { Project } from "@/content/projects";
+import { FadeIn } from "./FadeIn";
+
+/** Projects as plain links with their summary, for the overview and "more projects". */
+export function ProjectTeasers({ projects, heading: Heading }: { projects: Project[]; heading: "h2" | "h3" }) {
+  return (
+    <ul className="projects__grid c-teasers">
+      {projects.map(({ slug, title, summary, image, imageAlt, location, year }, index) => (
+        <FadeIn as="li" key={slug} delay={(index % 3) * 120}>
+          <Link className="teaser" href={`/projecten/${slug}`}>
+            <Image
+              className="teaser__image"
+              src={image}
+              alt={imageAlt}
+              width={1200}
+              height={900}
+              sizes="(max-width: 600px) 100vw, (max-width: 800px) 50vw, 33vw"
+            />
+            <Heading className="teaser__title">{title}</Heading>
+            <p>{summary}</p>
+            <p className="teaser__meta">
+              {location}, {year}
+            </p>
+          </Link>
+        </FadeIn>
+      ))}
+    </ul>
+  );
+}

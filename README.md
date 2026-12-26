@@ -30,11 +30,27 @@ Use `bun add <package>` to add a dependency, and commit `bun.lock` with it.
 | Projects (each gets a page at `/projecten/<slug>`) | `src/content/projects.ts` |
 | Sections | `src/components` |
 | Styles | `src/styles` |
-| Section spacing, header height, colours | `src/styles/_variables.scss` |
+| Font sizes, section spacing, header height, colours | `src/styles/_variables.scss` |
 | Illustrations | `public/images/scenes` |
 | Favicon and home-screen icon | `src/app/icon.svg`, `src/app/apple-icon.png` |
 
 All copy, clients and projects are mock content. The cookie and privacy pages are placeholders.
+
+## Search engines
+
+Set `SITE_URL` to the public address (for example `https://www.example.nl`) when building the live site.
+Without it every page carries `noindex`, so previews and mock content stay out of Google.
+Set `GOOGLE_SITE_VERIFICATION` to the code from Google Search Console to verify the site.
+
+| What | Where |
+| --- | --- |
+| Titles, canonicals, share cards, structured data | `src/lib/seo.ts` |
+| Search title and description per page | `seoTitle` and `seoDescription` in `src/content` |
+| Sitemap and robots.txt | `src/app/sitemap.ts`, `src/app/robots.ts` |
+| Share images, 1200 x 630 | `public/images/share` |
+
+Before launch: replace the mock clients and projects, and write the real cookie and privacy texts.
+Those two pages have `noindex: true` until then.
 
 ## Contact form
 

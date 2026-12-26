@@ -37,6 +37,30 @@
   }
 }
 
+.page__intro {
+  max-width: 44rem;
+
+  @media (max-width: $xs-max) {
+    margin-inline: auto;
+  }
+}
+
+.page__section {
+  margin-top: $heading-space;
+}
+
+.page__more {
+  margin-top: $section-space;
+
+  h2 {
+    margin-bottom: $heading-space;
+
+    @media (min-width: $sm-start) {
+      padding-inline: $gutter;
+    }
+  }
+}
+
 .page__facts {
   margin: 0;
   padding: clamp(1.75rem, 3vw, 2.25rem);

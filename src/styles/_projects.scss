@@ -18,6 +18,11 @@
   }
 }
 
+.projects__all {
+  margin-top: $stack-space;
+  text-align: center;
+}
+
 .projects__item {
   container-type: inline-size;
   position: relative;
