@@ -4,6 +4,7 @@
 .c-page {
   padding-top: $stack-space; // starts close to the menu
   padding-bottom: $stack-space; // plus the footer's own top space
+  text-align: left; // also on phones, where the homepage is centred
 }
 
 .page__title {
@@ -36,10 +37,6 @@
 .page__intro {
   font-size: $text-lead;
   max-width: 44rem;
-
-  @media (max-width: $xs-max) {
-    margin-inline: auto;
-  }
 }
 
 .page__section {

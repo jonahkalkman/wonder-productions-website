@@ -3,6 +3,7 @@
 .c-footer {
   padding-top: clamp(2.5rem, 5vw, 4.5rem);
   padding-bottom: 24px; // same as the space above the copyright line
+  text-align: left; // also on phones, where the homepage is centred
 
   li,
   .footer__link,
@@ -70,10 +71,6 @@
   max-width: 34ch;
   font-size: $text-small;
 
-  @media (max-width: $xs-max) {
-    margin-inline: auto;
-  }
-
   @media (min-width: $sm-start) and (max-width: 75rem) {
     max-width: 48ch;
   }
@@ -115,6 +112,7 @@
 
   @media (max-width: $xs-max) {
     flex-direction: column;
+    align-items: flex-start;
   }
 }
 
