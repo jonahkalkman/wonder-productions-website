@@ -1,0 +1,25 @@
+@use "variables" as *;
+
+// Panel for the page transition: rises from below, then leaves at the top.
+.c-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background-color: $secondary-color;
+  transform: translateY(100%);
+  visibility: hidden;
+
+  &--cover,
+  &--reveal {
+    visibility: visible;
+    transition: transform var(--wipe-duration) cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  &--cover {
+    transform: none;
+  }
+
+  &--reveal {
+    transform: translateY(-100%);
+  }
+}

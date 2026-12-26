@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { PageTransition } from "@/components/PageTransition";
 import { site } from "@/content/site";
 import { indexable, siteUrl } from "@/lib/seo";
 import "@/styles/main.scss";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         <main id="content">{children}</main>
         <Footer />
+        <PageTransition />
       </body>
     </html>
   );
