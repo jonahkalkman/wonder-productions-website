@@ -31,32 +31,177 @@
   }
 }
 
-.mobile-menu__wrapper {
+// Menu on phones. The blue panel drops down like a curtain, with the same curve
+// as the page transition; its content then appears through data-reveal.
+$menu-duration: 0.7s; // matches DURATION in MobileMenu.tsx
+$menu-ease: cubic-bezier(0.76, 0, 0.24, 1);
+
+// The menu always fits the screen, so it never scrolls. Short screens show less:
+// the projects need $menu-medium, all details and wider spacing $menu-tall.
+$menu-medium: 38.75rem;
+$menu-tall: 49rem;
+$menu-sideways: "(max-height: 30rem) and (min-width: 30rem)";
+
+.c-menu {
   position: fixed;
   inset: 0;
   z-index: 3;
-  overflow-y: auto;
-  background-color: $primary-color;
-  opacity: 0;
+  overflow-y: auto; // only ever needed when a visitor enlarges the text
+  overscroll-behavior: contain;
+  background-color: $secondary-color;
+  color: $primary-color;
+  text-align: left;
+  clip-path: inset(0 0 100%);
   visibility: hidden;
-  transition: opacity 0.4s $ease, visibility 0s 0.4s;
+  transition: clip-path $menu-duration $menu-ease, visibility 0s $menu-duration;
 
-  &--active {
-    opacity: 1;
+  &--open {
+    clip-path: inset(0);
     visibility: visible;
-    transition: opacity 0.4s $ease, visibility 0s;
+    transition: clip-path $menu-duration $menu-ease, visibility 0s;
+  }
+
+  // The page transition already covers it, so it can go at once
+  [data-wipe] & {
+    transition: none;
+  }
+
+  p,
+  a:not(.c-button),
+  .header__toggle {
+    color: $primary-color;
   }
 }
 
-.mobile-menu__list {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  margin: 0;
-  padding: $section-space 0;
+.menu__nav {
+  position: relative;
+  padding-block: 8px 20px;
 
-  .mobile-menu__link {
-    font-size: $text-h2;
+  @media (min-height: $menu-tall) {
+    padding-block: 24px 32px;
+  }
+}
+
+.menu__list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+
+  @media (min-height: $menu-tall) {
+    gap: 12px;
+  }
+
+  @media #{$menu-sideways} {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.menu__link {
+  display: inline-block;
+  font-family: $primary-font;
+  font-size: $text-h1;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.menu__sparkle {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  animation: menu-twinkle 3s ease-in-out infinite alternate;
+  transition: opacity 0.8s $ease 0.7s, scale 0.8s $ease 0.7s;
+
+  @media #{$menu-sideways} {
+    display: none;
+  }
+
+  [data-reveal='hidden'] & {
+    opacity: 0;
+    scale: 0.2;
+    animation: none;
+    transition: none;
+  }
+}
+
+@keyframes menu-twinkle {
+  to {
+    transform: rotate(14deg) scale(0.86);
+  }
+}
+
+.menu__featured {
+  @media (max-height: #{$menu-medium - 0.01rem}) {
+    display: none;
+  }
+}
+
+.menu__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid rgba($primary-color, 0.25);
+}
+
+.menu__label {
+  font-family: $primary-font;
+  font-size: $text-small;
+  text-transform: uppercase;
+}
+
+.menu__more {
+  font-size: $text-small;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.menu__projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 12px 0 20px;
+  padding: 0;
+}
+
+.menu__project {
+  display: block;
+  font-size: $text-small;
+  line-height: 1.35;
+
+  img {
+    display: block;
+    width: 100%;
+    // What is left of the screen after everything else in the menu
+    height: clamp(48px, 100dvh - 34.5rem, 9rem);
+    margin-bottom: 8px;
+
+    @media (min-height: $menu-tall) {
+      height: clamp(48px, 100dvh - 44rem, 14rem);
+    }
+    object-fit: cover;
+    border-radius: 12px;
+  }
+}
+
+.menu__contact {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding-block: 20px 24px;
+  border-top: 1px solid rgba($primary-color, 0.25);
+  font-size: $text-small;
+
+  @media #{$menu-sideways} {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.menu__details {
+  @media (max-height: #{$menu-tall - 0.01rem}) {
+    display: none;
   }
 }

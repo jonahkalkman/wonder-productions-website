@@ -5,7 +5,7 @@
 // --enter-delay is set by PageTransition, so nothing plays behind the panel.
 
 .fade-in {
-  transition: opacity 0.8s $ease, transform 0.8s $ease;
+  transition: opacity 0.8s $ease var(--reveal-delay, 0ms), transform 0.8s $ease var(--reveal-delay, 0ms);
 
   &[data-reveal='hidden'] {
     opacity: 0;
@@ -34,7 +34,7 @@
   display: inline-block;
   vertical-align: top;
   font-family: inherit;
-  transition: transform 1s $ease var(--word-delay, 0ms);
+  transition: transform 1s $ease calc(var(--reveal-delay, 0ms) + var(--word-delay, 0ms));
 
   [data-reveal='hidden'] & {
     transform: translateY(150%);

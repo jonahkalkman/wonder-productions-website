@@ -22,6 +22,13 @@ export const navigation: NavItem[] = [
   { title: "Contact", href: "/#contact" },
 ];
 
+/** Extra content in the menu on phones, next to the navigation. */
+export const mobileMenu = {
+  projectsTitle: "Uitgelicht",
+  allProjects: "Alle projecten",
+  contactTitle: "Contact",
+};
+
 export const hero = {
   title: "Wij maken wonderen werkelijkheid",
   text: "Sprookjesachtige evenementen, voorstellingen en belevingen, van eerste idee tot laatste applaus.",
