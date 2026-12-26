@@ -59,6 +59,8 @@
 }
 
 .page__facts {
+  display: grid;
+  gap: 24px;
   margin: 0;
   padding: clamp(1.75rem, 3vw, 2.25rem);
   background-color: $secondary-color;
@@ -71,15 +73,11 @@
   }
 
   dd {
-    margin: 0 0 16px;
+    margin: 4px 0 0;
     font-family: $secondary-font;
     font-size: $text-body;
     overflow-wrap: anywhere;
     hyphens: auto;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
   }
 }
 
