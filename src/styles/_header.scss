@@ -1,35 +1,54 @@
 @use "variables" as *;
 
+// Fixed, so shrinking it on scroll never moves the page underneath.
 .c-header {
-  position: relative;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2;
+  background-color: rgba($primary-color, 0.94);
+  backdrop-filter: blur(14px);
+}
 
-  .header__menu-mobile {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    right: 16px;
-    height: fit-content;
-    color: $active-color;
+// Shared by the header and the open mobile menu, so logo and button never shift.
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: $header-height;
+  transition: height 0.5s $ease;
 
-    &::after {
-      background-color: $active-color;
-    }
+  @media (min-width: $sm-start) {
+    padding-inline: $gutter; // same left edge as the columns below
+  }
+
+  @media (max-width: $xs-max) {
+    height: $header-height-mobile;
   }
 }
 
-.header__image {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.header__image-mobile {
+.header__logo {
   display: block;
   width: auto;
-  height: 80px;
-  margin: 0 auto;
+  height: 88px;
+  transition: height 0.5s $ease;
+
+  &--mobile {
+    height: 48px;
+  }
 }
 
-.header__home-mobile {
-  margin: 0 auto;
+.header__toggle {
+  color: $secondary-color;
+}
+
+.c-header--scrolled {
+  @media (min-width: $sm-start) {
+    .header__bar {
+      height: $header-height-scrolled;
+    }
+
+    .header__logo {
+      height: 52px;
+    }
+  }
 }
