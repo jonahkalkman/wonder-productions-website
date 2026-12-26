@@ -2,6 +2,7 @@
 
 // Pages the theme had no design for: project detail, legal pages and 404.
 .c-page {
+  padding-top: $stack-space; // starts close to the menu
   padding-bottom: $stack-space; // plus the footer's own top space
 }
 
