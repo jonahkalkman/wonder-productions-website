@@ -88,6 +88,11 @@ export const contact = {
 };
 
 export const footer = {
+  text: "Wij bedenken, ontwerpen en produceren sprookjesachtige evenementen, voorstellingen en belevingen. Van eerste schets tot laatste applaus.",
+  contact: {
+    lines: ["Maandag t/m vrijdag", "9.00 – 17.30 uur", "Actief in heel Nederland"],
+    cta: { title: "Maak kennis", href: "/#contact" },
+  },
   procedure: procedure.items.map(({ id, title }) => ({ title, href: `/#${id}` })),
   legal: [
     { title: "Cookiebeleid", href: "/cookiebeleid" },

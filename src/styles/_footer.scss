@@ -1,80 +1,125 @@
 @use "variables" as *;
 
 .c-footer {
-  margin-top: 104px;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: 24px; // same as the space above the copyright line
 
-  @media (max-width: 50rem) {
-    margin-top: 10px;
+  li,
+  .footer__link,
+  .footer__bottom {
+    font-family: $secondary-font;
+    font-size: 17px;
+    line-height: 1.5;
   }
 }
 
-.footer__item {
-  display: inline-block;
-  text-transform: none;
-  font-family: $secondary-font;
-  color: $active-color;
-  font-size: 18px;
-  margin-top: 16px;
-  &::after {
-    background-color: $active-color;
+// Phones: two columns, with brand and contact across both.
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $stack-space 24px;
+
+  > :nth-child(4),
+  > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  // Small screens: brand on its own row, four columns below.
+  @media (min-width: $sm-start) {
+    grid-template-columns: 1fr 1fr 1.6fr 1.6fr;
+    padding-inline: $gutter;
+
+    > :nth-child(4),
+    > :last-child {
+      grid-column: auto;
+    }
+  }
+
+  @media (min-width: 75.0625rem) {
+    grid-template-columns: 2.2fr 1fr 1fr 1.4fr 1.5fr;
+    column-gap: 48px;
   }
 }
 
-.footer__link {
-  color: $secondary-color;
-  font-size: 18px;
-  margin-left: 28px;
-  transition: all 0.5s ease-in-out;
+.footer__brand {
+  grid-column: 1 / -1;
 
-  &:hover {
-    color: rgba(65,65,140, 0.6);
+  @media (min-width: $sm-start) {
+    display: flex;
+    align-items: center;
+    gap: 28px;
   }
 
-  &:first-child {
-    margin: 0;
+  @media (min-width: 75.0625rem) {
+    display: block;
+    grid-column: auto;
   }
 }
 
 .footer__logo {
-  display: block;
-  margin-top: 24px;
+  flex-shrink: 0;
 
-  @media (max-width: 50rem) {
-    margin: 0 auto;
-    margin-top: 24px;
+  @media (max-width: $xs-max), (min-width: 75.0625rem) {
+    margin-bottom: 20px;
   }
 }
 
-.footer__list {
-  padding: 0;
-  margin: 0;
+.footer__text {
+  max-width: 34ch;
+  font-size: 17px;
 
-  .list__item {
-    display: block;
-    text-transform: none;
-    margin-top: 16px;
-
-    .item__link {
-      font-family: $secondary-font;
-      color: $secondary-color;
-      font-size: 18px;
-      transition: all 0.4s ease-in-out;
-
-      &:hover {
-        color: rgba(65,65,140, 0.6);
-      }
-    }
+  @media (max-width: $xs-max) {
+    margin-inline: auto;
   }
-}
 
-.footer__rights {
-  text-align: right;
-
-  @media (max-width: 50rem) {
-    text-align: center;
+  @media (min-width: $sm-start) and (max-width: 75rem) {
+    max-width: 48ch;
   }
 }
 
 .footer__title {
+  margin-bottom: 1.25rem;
   font-size: 20px;
+}
+
+.footer__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer__link {
+  color: $secondary-color;
+}
+
+.footer__cta {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  margin-top: $heading-space;
+  padding-top: 24px;
+  border-top: 1px solid rgba($secondary-color, 0.25);
+
+  @media (min-width: $sm-start) {
+    margin-inline: $gutter;
+  }
+
+  @media (max-width: $xs-max) {
+    flex-direction: column;
+  }
+}
+
+.footer__legal {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
 }
