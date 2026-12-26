@@ -33,8 +33,10 @@
 
 // Vertically centred next to the text by the row; shrinks along with the screen height.
 .hero__visual {
-  // Phones: takes whatever height the text leaves over.
+  // Phones: above the text, taking whatever height the text leaves over.
   @media (max-width: $xs-max) {
+    order: -1;
+    animation-delay: 0ms !important; // on top here, so it fades in first
     position: relative;
     flex: 1 0 100px;
     align-self: stretch;
